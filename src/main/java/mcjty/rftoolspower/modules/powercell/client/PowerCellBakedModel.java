@@ -78,8 +78,9 @@ public class PowerCellBakedModel extends AbstractDynamicBakedModel {
     }
 
     private List<BakedQuad> buildQuads(BlockState state, PowerCellTileEntity cell) {
-        boolean upper = state.getValue(PowerCellBlock.UPPER);
-        boolean lower = state.getValue(PowerCellBlock.LOWER);
+        // Breaking overlays and placement previews can supply air instead of a Powercell.
+        boolean upper = state.getValueOrElse(PowerCellBlock.UPPER, false);
+        boolean lower = state.getValueOrElse(PowerCellBlock.LOWER, false);
         SideType north = cell == null ? SideType.NONE : cell.getMode(Direction.NORTH);
         SideType south = cell == null ? SideType.NONE : cell.getMode(Direction.SOUTH);
         SideType west = cell == null ? SideType.NONE : cell.getMode(Direction.WEST);
