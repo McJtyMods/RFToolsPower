@@ -1,3 +1,6 @@
+26.2-9.0.6:
+- Fixed a possible client crash when previewing Powercell placement (#118).
+
 26.2-9.0.5:
 - Fixed the Smart Wrench sometimes failing to highlight an Endergenic Generator's linked destination.
 
