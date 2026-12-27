@@ -754,6 +754,19 @@ public class EndergenicTileEntity extends TickingTileEntity implements IHudSuppo
             });
 
     public static final Key<BlockPos> PARAM_DESTINATION = new Key<>("dest", Type.BLOCKPOS);
+
+    // Also compiled against older McJtyLib releases that lack this hook.
+    public boolean canExecuteWithoutMenu(String command, Player player, TypedMap params) {
+        if (!CMD_SETDESTINATION.name().equals(command)) {
+            return false;
+        }
+        // The player finishes the link by using a wrench on the destination.
+        BlockPos dest = params.get(PARAM_DESTINATION);
+        return dest != null && !dest.equals(getBlockPos()) && calculateDistance(dest) < 5
+                && level.hasChunkAt(dest) && level.getBlockEntity(dest) instanceof EndergenicTileEntity generator
+                && generator.canPlayerAccess(player);
+    }
+
     @ServerCommand
     public static final Command<?> CMD_SETDESTINATION = Command.<EndergenicTileEntity>create("setDestination",
             (te, player, params) -> te.setDestination(params.get(PARAM_DESTINATION)));
