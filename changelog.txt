@@ -1,3 +1,6 @@
+26.1.2-8.0.7:
+- Kept Endergenic Generator linking working with the new McJtyLib access checks.
+
 26.1.2-8.0.6:
 - Fixed a client crash when mining a Powercell or previewing its placement (#118).
 
